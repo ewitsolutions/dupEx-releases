@@ -3,7 +3,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Product page, pricing and FAQ
-    url: https://ewitsolutions.com/apps/dupex-duplicate-exterminator
+    url: https://ewitsolutions.com/apps/dupex-duplicate-exterminator/
     about: What dupEx does, what it costs, and the answers to the common questions.
   - name: Licensing and purchase questions
     url: mailto:license@ewitsolutions.com
