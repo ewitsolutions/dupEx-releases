@@ -15,12 +15,72 @@ Product page, screenshots and licenses: https://ewitsolutions.com/apps/dupex-dup
 
 ## Download
 
-The current version is the release marked **Latest** under [Releases](https://github.com/ewitsolutions/dupEx-releases/releases/latest). It lists the packages, the distributions each one fits and how to install it:
+The current version is the release marked **Latest** under [Releases](https://github.com/ewitsolutions/dupEx-releases/releases/latest). It lists every file with a direct link and the distributions each one fits:
 
 - **.deb**: Ubuntu 24.04+ and its flavours, Linux Mint 22+, Debian 13+, MX 25+, Zorin 18+, KDE neon
 - **.rpm**: Fedora 40+, openSUSE Leap 16 / Tumbleweed
 - **AppImage** and **tar.gz**: any distribution, including Arch Linux, CachyOS, Manjaro and Garuda
 - **Flatpak bundle**: older distributions or a sandboxed install
 - **Snap Store** (for those who prefer Snap): `sudo snap install dupex`
+
+### Requirements
+
+- One file per format — every download runs on any 64-bit PC and automatically uses the fastest instructions the CPU supports (SSE4.1 / AVX2).
+- **deb, rpm, AppImage and tar.gz** need GTK 4.12 and glibc 2.39: Ubuntu 24.04+ and its flavours, Linux Mint 22+, Debian 13+, MX 25+, Zorin 18+, KDE neon, Fedora 40+, openSUSE Leap 16 / Tumbleweed, Arch / CachyOS / Manjaro / Garuda.
+- **Flatpak and Snap** ship their own GTK and glibc, which is why they also run on older releases (for example Ubuntu 20.04 or Linux Mint 20). On Linux Mint the Snap is not an option — Mint blocks snapd by default.
+
+## Installing
+
+- **deb**
+  ```
+  sudo apt install ./dupex_<version>_amd64.deb
+  ```
+
+- **rpm**
+  ```
+  sudo dnf install ./dupex-<version>.x86_64.rpm
+  ```
+
+  on openSUSE import the signing key once first — `dupex-release-key.asc` is attached to every release, next to the packages:
+
+  ```
+  sudo rpm --import dupex-release-key.asc
+  sudo zypper install ./dupex-<version>.x86_64.rpm
+  ```
+
+- **AppImage** — make it executable and run it
+
+  ```
+  chmod +x ./dupex-<version>-x86_64.AppImage
+  ./dupex-<version>-x86_64.AppImage
+  ```
+
+- **tar.gz** — unpack and run the installer, which also resolves missing dependencies
+
+  ```
+  tar xzf ./dupex-<version>-linux-x86_64.tar.gz
+  cd dupex-<version>-linux-x86_64
+  ./install.sh
+  ```
+
+- **Flatpak** — needs the Flathub remote in the same scope, otherwise the runtime is missing:
+
+  ```
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install --user ./dupex-<version>.flatpak
+  ```
+
+- **Snap** — from the Snap Store, then connect the three permissions by hand (external drives and shares below /mnt and /media, storage type detection):
+
+  ```
+  sudo snap install dupex
+  sudo snap connect dupex:removable-media
+  sudo snap connect dupex:mount-observe
+  sudo snap connect dupex:hardware-observe
+  ```
+
+Everything beyond this — what each Snap permission does, a system-wide Flatpak, the file-manager menu, troubleshooting and removal — is in **`INSTALL.md`**, attached to every release. Arch, CachyOS, Manjaro and Garuda have no native package; take the AppImage or the tar.gz.
+
+Each release also carries `SHA256SUMS` and signatures; how to check them is on the release page.
 
 Questions and bug reports: [Issues](https://github.com/ewitsolutions/dupEx-releases/issues).
