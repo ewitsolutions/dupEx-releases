@@ -10,7 +10,7 @@ Product page, screenshots and licenses: https://ewitsolutions.com/apps/dupex-dup
 - **Choosing which copy goes**: selection rules by path, name, age or regular expression. Single files, or all duplicates in a folder with or without its subfolders, can be protected; protected files are never selected for deletion.
 - **Work while it scans**: duplicates can be reviewed, selected and deleted while the scan is still running.
 - **Clear at every step**: tooltips on the controls, a warning before a deletion or a move to the trash that would fail, and every action is logged.
-- **Local disks and network shares**, including shares connected in the file manager — an `smb://` address can be typed in or dropped.
+- **Local disks and network shares**, including shares connected in the file manager — an `smb://` address can be typed in for shares connected through gvfs (GNOME Files, Nemo, Thunar, Caja); shares opened in Dolphin are added with the **Folder** button.
 - 23 languages; light and dark themes.
 
 ## Download
